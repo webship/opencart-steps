@@ -526,6 +526,10 @@ handle:
   one line read "2 item(s) - $242.00" in the button and the totals ($200.00, VAT $40.00, Eco Tax $2.00), but $244.00
   on the line. A total is read from the shop, never worked out from the price.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
