@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/opencart-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/opencart-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/opencart-steps) · [GitHub](https://github.com/webship/opencart-steps) · [Issues](https://github.com/webship/opencart-steps/issues) · [Releases](https://github.com/webship/opencart-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/opencart-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for testing shops built with OpenCart, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -232,10 +236,14 @@ Not tested:
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/opencart-steps
+npm install --save-dev webship-js @webship-js/opencart-steps
 ```
 
 List the pack's step files in `cucumber.js` after webship-js's.
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-opencart`](https://webship.co/docs/webship-workspace/1.0.x/plugins/opencart) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-opencart#install).
 
 ## What is included
 
@@ -277,6 +285,18 @@ own steps (`I should see "..."`, `I follow "..."`).
   deleted, and a product, a category or a coupon a step started is deleted with its list's "Delete".
 - **Failures say what was found.** `The product list does not show "iMac". It shows "Apple Cinema 30"", "Canon EOS
   5D", …`, with a hint on where to look.
+
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of OpenCart (the build makes them with its own tools).
+
+| User | Role in OpenCart | What they can do |
+| --- | --- | --- |
+| `admin` | user group Administrator | Everything |
+| `editor` | user group Catalog editor (custom) | Catalog only |
+| `customer` | Customer | Storefront account |
+
+Roles as OpenCart documents them: https://docs.opencart.com/admin-interface/system/users/user-groups
 
 ## Accounts
 
